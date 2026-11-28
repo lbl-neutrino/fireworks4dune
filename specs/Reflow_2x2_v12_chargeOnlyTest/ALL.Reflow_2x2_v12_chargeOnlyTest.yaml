@@ -6,7 +6,7 @@ default: &default
   ND_PRODUCTION_RUNTIME: 'NONE'
 
 flow: &flow
-  name: 'Reflow_2x2_v12_chargeOnlyTest'
+  name: 'Reflow_2x2_v12_chargeOnlyTest.flow'
   env:
     <<: *default
     ND_PRODUCTION_COMPRESS: 'gzip'
