@@ -1,0 +1,72 @@
+default: &default
+  ND_PRODUCTION_OUTDIR_BASE: '/pscratch/sd/d/dunepro/mkramer/output/SPINE_train_2x2_2612'
+  ND_PRODUCTION_LOGDIR_BASE: '/pscratch/sd/d/dunepro/mkramer/logs/SPINE_train_2x2_2612'
+  ND_PRODUCTION_RUNTIME: 'NONE'
+
+apptainer: &apptainer
+  <<: *default
+  ND_PRODUCTION_RUNTIME: 'SINGULARITY'
+  ND_PRODUCTION_APPTAINER_CACHEDIR: '/tmp/apptainer.mkramer'
+  ND_PRODUCTION_APPTAINER_TMPDIR: '/tmp/apptainer.mkramer'
+  ND_PRODUCTION_CONTAINER_DIR: '/pscratch/sd/d/dunepro/mkramer/containers'
+
+edep_container: &edep_container
+  <<: *apptainer
+  ND_PRODUCTION_CONTAINER: 'sim2x2_ndlar012.sif'
+
+spine_container: &spine_container
+  <<: *apptainer
+  ND_PRODUCTION_CONTAINER: 'larcv2_ub2204-cu124-torch251-larndsim.sif'
+
+# ------------------------------------------------------------------------------
+
+edep: &edep
+  name: 'SPINE_train_2x2_2612.edep'
+  env:
+    <<: *edep_container
+    ND_PRODUCTION_SIM: 'BOMB'
+    ND_PRODUCTION_NUM_EVENTS: '1'
+    ND_PRODUCTION_EDEP_MAC: 'macros/2x2_bomb.mac'
+    ND_PRODUCTION_GEOM_EDEP: 'geometry/Merged2x2MINERvA_v4/Merged2x2MINERvA_v4_withRock.gdml'
+    ND_PRODUCTION_MPVMPR_CONFIG: 'mpvmpr/mpvmpr_2x2.yaml'
+
+convert2h5: &convert2h5
+  name: 'SPINE_train_2x2_2612.convert2h5'
+  env:
+    <<: *edep_container
+    ND_PRODUCTION_SINGLE_NAME: 'SPINE_train_2x2_2612.edep'
+    ND_PRODUCTION_ACTIVE_VOLUME: 'volTPCActive'
+    ND_PRODUCTION_KEEP_ALL_DETS: '0'
+    ND_PRODUCTION_IS_MPVMPR: '1'
+
+larnd: &larnd
+  name: 'SPINE_train_2x2_2612.larnd'
+  env:
+    <<: *default
+    ND_PRODUCTION_CONVERT2H5_NAME: 'SPINE_train_2x2_2612.convert2h5'
+    ND_PRODUCTION_COMPRESS: 'lzf'
+    ND_PRODUCTION_LARNDSIM_CONFIG: '2x2_run1_mpvmpr_nov2026'
+    ND_PRODUCTION_DISABLE_CUPY_MEMPOOL: '1'
+
+flow: &flow
+  name: 'SPINE_train_2x2_2612.flow'
+  env:
+    <<: *default
+    ND_PRODUCTION_IN_NAME: 'SPINE_train_2x2_2612.larnd'
+    ND_PRODUCTION_COMPRESS: 'gzip'
+
+flow2supera: &flow2supera
+  name: 'SPINE_train_2x2_2612.flow2supera'
+  env:
+    <<: *spine_container
+    ND_PRODUCTION_IN_NAME: 'SPINE_train_2x2_2612.flow'
+    ND_PRODUCTION_FLOW2SUPERA_CONFIG: '2x2_mpvmpr'
+
+# ------------------------------------------------------------------------------
+
+base_envs:
+  - *edep
+  - *convert2h5
+  - *larnd
+  - *flow
+  - *flow2supera
