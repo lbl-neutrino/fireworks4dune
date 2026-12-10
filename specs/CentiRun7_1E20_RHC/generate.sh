@@ -1,3 +1,5 @@
 #!/usr/bin/env bash
 
-minijinja-cli ALL.CentiRun7_1E20_RHC.yaml.jinja2 > ALL.CentiRun7_1E20_RHC.yaml
+for f in ALL.*.jinja2; do
+    minijinja-cli $f > $(basename $f .jinja2)
+done
