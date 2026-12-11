@@ -77,6 +77,7 @@ base_envs:
       ND_PRODUCTION_CONVERT2H5_NAME: '{{GEN}}.convert2h5'
       ND_PRODUCTION_LARNDSIM_CONFIG: '2x2_run1_nov2026'
       ND_PRODUCTION_COMPRESS: 'lzf'
+      ND_PRODUCTION_DISABLE_CUPY_MEMPOOL: '1'
 
   - name: '{{PROD}}.flow'
     env:
