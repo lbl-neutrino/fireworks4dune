@@ -22,8 +22,8 @@ def make_upstream_workflow(tag: str, i: int, fwm: FwMaker):
 
 
 def make_downstream_workflow(i: int, fwm: FwMaker):
-    fw_spill = fwm.make_mc(i, 'SpillBuild', 'spill', category='cpu')
-    fw_convert2h5 = fwm.make_mc(i, 'Convert2H5', 'convert2h5', category='cpu')
+    fw_spill = fwm.make_mc(i, 'SpillBuild', 'spill', category='spill')
+    fw_convert2h5 = fwm.make_mc(i, 'Convert2H5', 'convert2h5', category='c2h5')
 
     fireworks = [fw_spill, fw_convert2h5]
 
