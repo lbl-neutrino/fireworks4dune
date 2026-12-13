@@ -30,7 +30,7 @@ def get_fw_env(db: Database, query: dict) -> dict:
 
 
 def dump_env(env: dict):
-    for k, v in env:
+    for k, v in env.items():
         print(f'export {k}={v}')
 
 
