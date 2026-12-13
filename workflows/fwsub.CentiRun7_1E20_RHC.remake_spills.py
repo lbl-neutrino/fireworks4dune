@@ -38,7 +38,13 @@ def main():
                     help='Number of (post-hadd) outputs to produce')
     ap.add_argument('--start', type=int, default=0,
                     help='Starting index of output files')
+    ap.add_argument('--nu', action='store_true')
+    ap.add_argument('--rock', action='store_true')
+    ap.add_argument('--spill', action='store_true')
     args = ap.parse_args()
+
+    if sum([int(args.nu), int(args.rock), int(args.spill)]) != 1:
+        raise RuntimeError('Please specify ONE of --nu, --rock, or --spill')
 
     lpad = LaunchPad.auto_load()
     fwm = FwMaker(name=NAME, base_env_prefix=NAME, repo=REPO)
