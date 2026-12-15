@@ -123,3 +123,10 @@ base_envs:
       ND_PRODUCTION_SPINE_NAME: '{{PROD}}.spine'
       ND_PRODUCTION_SPILL_NAME: '{{GEN}}.spill'
       ND_PRODUCTION_PANDORA_NAME: '{{PROD}}.pandora'
+
+  - name: '{{PROD}}.plots'
+    env:
+      <<: *default
+      ND_PRODUCTION_EDEP_NAME: '{{PROD}}.convert2h5'
+      ND_PRODUCTION_LARND_NAME: '{{PROD}}.larnd'
+      ND_PRODUCTION_FLOW_NAME: '{{PROD}}.flow'
