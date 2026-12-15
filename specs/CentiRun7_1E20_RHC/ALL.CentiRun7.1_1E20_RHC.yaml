@@ -127,6 +127,6 @@ base_envs:
   - name: 'CentiRun7.1_1E20_RHC.plots'
     env:
       <<: *default
-      ND_PRODUCTION_EDEP_NAME: 'CentiRun7.1_1E20_RHC.convert2h5'
+      ND_PRODUCTION_EDEP_NAME: 'CentiRun7_1E20_RHC.convert2h5'
       ND_PRODUCTION_LARND_NAME: 'CentiRun7.1_1E20_RHC.larnd'
       ND_PRODUCTION_FLOW_NAME: 'CentiRun7.1_1E20_RHC.flow'
