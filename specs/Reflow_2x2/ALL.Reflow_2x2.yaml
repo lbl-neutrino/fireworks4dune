@@ -1,0 +1,62 @@
+default: &default
+  ND_PRODUCTION_FILE_BASIS: 'charge'
+  ND_PRODUCTION_INDIR_BASE: '/dvs_ro/cfs/cdirs/dune/www/data/2x2/nearline/packet'
+  ND_PRODUCTION_OUTDIR_BASE: '/pscratch/sd/d/dunepro/mkramer/output/Reflow_2x2_v12'
+  ND_PRODUCTION_LOGDIR_BASE: '/pscratch/sd/d/dunepro/mkramer/logs/Reflow_2x2_v12'
+  ND_PRODUCTION_FLOW_DIR_BASE: '/pscratch/sd/d/dunepro/mkramer/output/Reflow_2x2_v12/flow'
+  ND_PRODUCTION_RUNTIME: 'NONE'
+
+shifter: &shifter
+  <<: *default
+  ND_PRODUCTION_RUNTIME: 'SHIFTER'
+
+spine_container: &spine_container
+  <<: *shifter
+  ND_PRODUCTION_CONTAINER: 'deeplearnphysics/larcv2:ub2204-cu124-torch251-larndsim'
+  ND_PRODUCTION_SPINE_NUM_THREADS: '1'
+  ND_PRODUCTION_SPINE_OPENBLAS_NUM_THREADS: '1'
+
+# ------------------------------------------------------------------------------
+
+flow: &flow
+  name: 'Reflow_2x2_v12.flow'
+  env:
+    <<: *default
+    ND_PRODUCTION_COMPRESS: 'gzip'
+    ND_PRODUCTION_CHARGE_EVB_WORKFLOWS:
+      - 'yamls/proto_nd_flow/workflows/charge/charge_event_building_data.yaml'
+    ND_PRODUCTION_CHARGE_RECO_WORKFLOWS:
+      - 'yamls/proto_nd_flow/workflows/charge/charge_event_reconstruction_data.yaml'
+      - 'yamls/proto_nd_flow/workflows/combined/combined_reconstruction_data.yaml'
+      - 'yamls/proto_nd_flow/workflows/charge/prompt_calibration_data.yaml'
+      - 'yamls/proto_nd_flow/workflows/charge/filtered_calibration_data.yaml'
+    ND_PRODUCTION_LIGHT_EVB_WORKFLOWS:
+      - 'yamls/proto_nd_flow/workflows/light/light_event_building_mpd.yaml'
+    ND_PRODUCTION_LIGHT_RECO_WORKFLOWS:
+      - 'yamls/proto_nd_flow/workflows/light/light_event_reconstruction_data.yaml'
+    ND_PRODUCTION_CLMATCH_WORKFLOWS:
+      - 'yamls/proto_nd_flow/workflows/charge/charge_light_assoc_data.yaml'
+
+flow2supera: &flow2supera
+  name: 'Reflow_2x2_v12.flow2supera'
+  env:
+    <<: *spine_container
+    ND_PRODUCTION_IN_NAME: 'Reflow_2x2_v12.flow'
+    ND_PRODUCTION_FLOW2SUPERA_CONFIG: '2x2_data.yaml'
+
+spine: &spine
+  name: 'Reflow_2x2_v12.spine'
+  env:
+    <<: *spine_container
+    ND_PRODUCTION_IN_NAME: 'Reflow_2x2_v12.flow2supera'
+    ND_PRODUCTION_SPINE_CONFIG: 'install/spine-prod/config/infer/2x2/full_chain_240819.yaml'
+
+# ------------------------------------------------------------------------------ 
+
+base_envs:
+  - *flow
+  - *flow2supera
+  - *spine
+  # - *flow2root
+  # - *pandora
+  # - *caf
