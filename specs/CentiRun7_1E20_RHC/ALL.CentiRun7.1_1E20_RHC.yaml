@@ -85,6 +85,11 @@ base_envs:
       ND_PRODUCTION_IN_NAME: 'CentiRun7.1_1E20_RHC.larnd'
       ND_PRODUCTION_COMPRESS: 'gzip'
 
+  - name: 'CentiRun7.1_1E20_RHC.charge2light'
+    env:
+      <<: *default
+      ND_PRODUCTION_IN_NAME: 'CentiRun7.1_1E20_RHC.flow'
+
   - name: 'CentiRun7.1_1E20_RHC.flow2supera'
     env:
       <<: *spine_container

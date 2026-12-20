@@ -43,6 +43,11 @@ runners:
     workdir: 'run-ndlar-flow'
     cmd: './run_ndlar_flow.sh'
 
+  - name: 'SimFor2x2_v7_Charge2Light'
+    repo: 'SimFor2x2_v7'
+    workdir: 'run-cl-matching'
+    cmd: './run_cl_matching_2x2_sim.sh'
+
   - name: 'SimFor2x2_v7_Edep2Flat'
     repo: 'SimFor2x2_v7'
     workdir: 'run-edep2flat'

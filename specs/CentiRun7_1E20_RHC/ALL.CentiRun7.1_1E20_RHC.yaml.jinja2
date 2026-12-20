@@ -85,6 +85,11 @@ base_envs:
       ND_PRODUCTION_IN_NAME: '{{PROD}}.larnd'
       ND_PRODUCTION_COMPRESS: 'gzip'
 
+  - name: '{{PROD}}.charge2light'
+    env:
+      <<: *default
+      ND_PRODUCTION_IN_NAME: '{{PROD}}.flow'
+
   - name: '{{PROD}}.flow2supera'
     env:
       <<: *spine_container
