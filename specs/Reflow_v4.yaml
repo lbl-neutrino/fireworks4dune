@@ -9,6 +9,11 @@ runners:
     workdir: 'run-ndlar-flow'
     cmd: './run_ndlar_flow.data.sh'
 
+  - name: 'ND_Production_Charge2Light'
+    repo: 'ND_Production'
+    workdir: 'run-cl-matching'
+    cmd: './run_cl_matching_2x2_data.sh'
+
   - name: 'ND_Production_Flow2Supera'
     repo: 'ND_Production'
     workdir: 'run-mlreco'

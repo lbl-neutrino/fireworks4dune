@@ -37,6 +37,12 @@ flow: &flow
     ND_PRODUCTION_CLMATCH_WORKFLOWS:
       - 'yamls/proto_nd_flow/workflows/charge/charge_light_assoc_data.yaml'
 
+charge2light: &charge2light
+  name: 'Reflow_2x2_v12.charge2light'
+  env:
+    <<: *default
+    ND_PRODUCTION_IN_NAME: 'Reflow_2x2_v12.flow'
+
 flow2supera: &flow2supera
   name: 'Reflow_2x2_v12.flow2supera'
   env:
@@ -55,6 +61,7 @@ spine: &spine
 
 base_envs:
   - *flow
+  - *charge2light
   - *flow2supera
   - *spine
   # - *flow2root
