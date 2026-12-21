@@ -23,7 +23,8 @@ def main():
         envs: list[dict[str, str]] = json.load(f)
 
     for env in envs:
-        fw_charge2light = fwm.make(env, 'Charge2Light', 'flow', category='c2l')
+        fw_charge2light = fwm.make(env, 'Charge2Light', 'charge2light',
+                                   category='c2l')
         fireworks = [fw_charge2light]
         arrows = {}
         wf = Workflow(fireworks, arrows, name='REFLOW_C2L')
