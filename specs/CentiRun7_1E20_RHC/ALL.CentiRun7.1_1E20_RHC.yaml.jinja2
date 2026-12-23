@@ -101,6 +101,7 @@ base_envs:
       <<: *spine_container
       ND_PRODUCTION_IN_NAME: '{{PROD}}.flow2supera'
       ND_PRODUCTION_SPINE_CONFIG: 'install/spine-prod/config/infer/2x2/full_chain_240819.yaml'
+      SPINE_CACHE_DIR: '/pscratch/sd/m/mkramer/spine_cache'
 
   - name: '{{PROD}}.flow2root'
     env:
