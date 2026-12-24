@@ -9,7 +9,7 @@ from fw4dune_tasks import FwMaker
 
 def make_workflow(i: int, fwm: FwMaker):
     # The pedestal recovery script is still named run_larnd_sim.sh
-    fw = fwm.make_mc(i, 'LArND', 'larnd', category='pdstl_gpu')
+    fw = fwm.make_mc(i, 'LArND', 'larnd_v2', category='pdstl_gpu')
 
     fireworks = [fw]
 
