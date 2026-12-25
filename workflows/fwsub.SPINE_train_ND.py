@@ -30,13 +30,13 @@ def main():
 
     for i in range(args.start, args.start + args.size):
         if not args.re_larnd_sim:
-            fw_edep = fwm.make_mc(i, 'Edep', 'edep', category='cpu')
+            fw_edep = fwm.make_mc(i, 'Edep', 'edep', category='edep')
             fw_convert2h5 = fwm.make_mc(i, 'Convert2H5', 'convert2h5',
-                                        category='cpu')
-        fw_larnd = fwm.make_mc(i, 'LArND', 'larnd', category='gpu_long')
-        fw_flow = fwm.make_mc(i, 'Flow', 'flow', category='cpu_long')
+                                        category='c2h5')
+        fw_larnd = fwm.make_mc(i, 'LArND', 'larnd', category='larnd')
+        fw_flow = fwm.make_mc(i, 'Flow', 'flow', category='flow')
         fw_flow2supera = fwm.make_mc(i, 'Flow2Supera', 'flow2supera',
-                                     category='cpu_long')
+                                     category='f2s')
 
         start_fws, start_arrows = [], {}
         if not args.re_larnd_sim:

@@ -2,10 +2,10 @@
 
 source admin/load_fireworks.sh
 
-name=SPINE_train_ND_2610
+name=SPINE_train_ND_2610_ST3
 
-scripts/load_yaml.py specs/SPINETrainForNDLAr_v1.yaml specs/$name/*.yaml
-workflows/fwsub.SPINE_train_ND.py --size 1
+scripts/load_yaml.py specs/SPINETrainForNDLAr_v1.yaml specs/SPINE_train_ND_2610/ALL.$name.yaml
+workflows/fwsub.SPINE_train_ND.py --size 3000 --base-env-prefix $name
 
 mkdir -p $SCRATCH/mkramer/output/$name
 mkdir -p $SCRATCH/mkramer/logs/$name
@@ -26,4 +26,4 @@ sbatch -A m3249 -o "$logdir"/slurm-%j.txt --array=1-1 -N 1 -t 60 slurm/fw_gpu.sl
 sbatch -A m3249 -o "$logdir"/slurm-%j.txt --array=1-1 -N 1 -t 60 slurm/fw_cpu.slurm.sh cpu_long rapidfire
 
 
-workflows/fwsub.SPINE_train_ND.py --re-larnd-sim --tag _v2 --size 10000
+# workflows/fwsub.SPINE_train_ND.py --re-larnd-sim --tag _v2 --size 10000
