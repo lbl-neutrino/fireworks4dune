@@ -16,6 +16,10 @@ spine_container: &spine_container
   ND_PRODUCTION_SPINE_NUM_THREADS: '1'
   ND_PRODUCTION_SPINE_OPENBLAS_NUM_THREADS: '1'
 
+sl7_container: &sl7_container
+  <<: *shifter
+  ND_PRODUCTION_CONTAINER: 'fermilab/fnal-wn-sl7:latest'
+
 al9_shifter_container: &al9_shifter_container
   <<: *shifter
   ND_PRODUCTION_CONTAINER: 'fermilab/fnal-wn-el9:latest'
