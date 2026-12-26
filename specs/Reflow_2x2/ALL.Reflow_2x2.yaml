@@ -56,7 +56,7 @@ flow2supera: &flow2supera
   env:
     <<: *spine_container
     ND_PRODUCTION_IN_NAME: 'Reflow_2x2_v12.flow'
-    ND_PRODUCTION_FLOW2SUPERA_CONFIG: '2x2_data.yaml'
+    ND_PRODUCTION_FLOW2SUPERA_CONFIG: '2x2_data'
 
 spine: &spine
   name: 'Reflow_2x2_v12.spine'
