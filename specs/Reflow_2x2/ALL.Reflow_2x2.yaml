@@ -64,6 +64,7 @@ spine: &spine
     <<: *spine_container
     ND_PRODUCTION_IN_NAME: 'Reflow_2x2_v12.flow2supera'
     ND_PRODUCTION_SPINE_CONFIG: 'install/spine-prod/config/infer/2x2/legacy/2x2_full_chain_data_240819.yaml'
+    SPINE_CACHE_DIR: '/pscratch/sd/d/dunepr/spine_cache'
 
 flow2root: &flow2root
   name: 'Reflow_2x2_v12.flow2root'
