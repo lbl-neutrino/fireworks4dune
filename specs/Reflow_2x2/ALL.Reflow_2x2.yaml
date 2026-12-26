@@ -66,24 +66,28 @@ spine: &spine
     ND_PRODUCTION_SPINE_CONFIG: 'install/spine-prod/config/infer/2x2/legacy/2x2_full_chain_data_240819.yaml'
     SPINE_CACHE_DIR: '/pscratch/sd/d/dunepr/spine_cache'
 
+pandora_common: &pandora_common
+  <<: *al9_shifter_container
+  ND_PRODUCTION_PANDORA_INPUT_FORMAT: 'SP'
+  ND_PRODUCTION_GEOM: 'geometry/Merged2x2MINERvA_v4/Merged2x2MINERvA_v4_withRock.gdml'
+  ND_PRODUCTION_USE_FINAL_HITS: '1' # calib_final_hits; now calib_filtered_hits
+  ND_PRODUCTION_PANDORA_LAR_RECO_ND_XML_NAME: 'PandoraSettings_LArRecoND_ThreeD_RockMuTagging.xml'
+  ND_PRODUCTION_PANDORA_LAR_RECO_ND_RUN_OPTION: 'CRRemHitsSliceNu'
+  ND_PRODUCTION_PANDORA_VOLUME: 'volTPCActive' # tentative option name
+  ND_PRODUCTION_PANDORA_LAR_RECO_ND_VIEW_OPTION: 'both'
+
 flow2root: &flow2root
   name: 'Reflow_2x2_v12.flow2root'
   env:
-    <<: *al9_shifter_container
+    <<: *pandora_common
     ND_PRODUCTION_IN_NAME: 'Reflow_2x2_v12.flow'
-    ND_PRODUCTION_USE_FINAL_HITS: '1' # calib_final_hits
+    ND_PRODUCTION_OMP_NUM_THREADS: '1'
 
 pandora: &pandora
   name: 'Reflow_2x2_v12.pandora'
   env:
-    <<: *al9_shifter_container
+    <<: *pandora_common
     ND_PRODUCTION_IN_NAME: 'Reflow_2x2_v12.flow2root'
-    ND_PRODUCTION_PANDORA_LAR_RECO_ND_XML_NAME: 'PandoraSettings_LArRecoND_ThreeD_RockMuTagging.xml'
-    ND_PRODUCTION_PANDORA_LAR_RECO_ND_RUN_OPTION: 'CRRemHitsSliceNu'
-    ND_PRODUCTION_PANDORA_INPUT_FORMAT: 'SP'
-    ND_PRODUCTION_PANDORA_GEOM: 'Merged2x2MINERvA_v4_withRock.root'
-    ND_PRODUCTION_PANDORA_VOLUME: 'volTPCActive' # tentative option name
-    ND_PRODUCTION_PANDORA_LAR_RECO_ND_VIEW_OPTION: 'Both'
 
 caf: &caf
   name: 'Reflow_2x2_v12.caf'
