@@ -16,6 +16,10 @@ spine_container: &spine_container
   ND_PRODUCTION_SPINE_NUM_THREADS: '1'
   ND_PRODUCTION_SPINE_OPENBLAS_NUM_THREADS: '1'
 
+al9_shifter_container: &al9_shifter_container
+  <<: *shifter
+  ND_PRODUCTION_CONTAINER: 'fermilab/fnal-wn-el9:latest'
+
 # ------------------------------------------------------------------------------
 
 flow: &flow
@@ -55,7 +59,34 @@ spine: &spine
   env:
     <<: *spine_container
     ND_PRODUCTION_IN_NAME: 'Reflow_2x2_v12.flow2supera'
-    ND_PRODUCTION_SPINE_CONFIG: 'install/spine-prod/config/infer/2x2/full_chain_240819.yaml'
+    ND_PRODUCTION_SPINE_CONFIG: 'install/spine-prod/config/infer/2x2/legacy/2x2_full_chain_data_240819.yaml'
+
+flow2root: &flow2root
+  name: 'Reflow_2x2_v12.flow2root'
+  env:
+    <<: *al9_shifter_container
+    ND_PRODUCTION_IN_NAME: 'Reflow_2x2_v12.flow'
+    ND_PRODUCTION_USE_FINAL_HITS: '1' # calib_final_hits
+
+pandora: &pandora
+  name: 'Reflow_2x2_v12.pandora'
+  env:
+    <<: *al9_shifter_container
+    ND_PRODUCTION_IN_NAME: 'Reflow_2x2_v12.flow2root'
+    ND_PRODUCTION_PANDORA_LAR_RECO_ND_XML_NAME: 'PandoraSettings_LArRecoND_ThreeD_RockMuTagging.xml'
+    ND_PRODUCTION_PANDORA_LAR_RECO_ND_RUN_OPTION: 'CRRemHitsSliceNu'
+    ND_PRODUCTION_PANDORA_INPUT_FORMAT: 'SP'
+    ND_PRODUCTION_PANDORA_GEOM: 'Merged2x2MINERvA_v4_withRock.root'
+    ND_PRODUCTION_PANDORA_VOLUME: 'volTPCActive' # tentative option name
+    ND_PRODUCTION_PANDORA_LAR_RECO_ND_VIEW_OPTION: 'Both'
+
+caf: &caf
+  name: 'Reflow_2x2_v12.caf'
+  env:
+    <<: *sl7_container
+    ND_PRODUCTION_MINERVA_NAME: 'Reflow_2x2_v12.minerva'
+    ND_PRODUCTION_SPINE_NAME: 'Reflow_2x2_v12.spine'
+    ND_PRODUCTION_PANDORA_NAME: 'Reflow_2x2_v12.pandora'
 
 # ------------------------------------------------------------------------------ 
 
@@ -64,6 +95,6 @@ base_envs:
   - *charge2light
   - *flow2supera
   - *spine
-  # - *flow2root
-  # - *pandora
-  # - *caf
+  - *flow2root
+  - *pandora
+  - *caf
