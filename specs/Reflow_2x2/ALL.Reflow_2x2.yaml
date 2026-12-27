@@ -94,7 +94,6 @@ caf: &caf
   name: 'Reflow_2x2_v12.caf'
   env:
     <<: *sl7_container
-    ND_PRODUCTION_MINERVA_NAME: 'Reflow_2x2_v12.minerva'
     ND_PRODUCTION_SPINE_NAME: 'Reflow_2x2_v12.spine'
     ND_PRODUCTION_PANDORA_NAME: 'Reflow_2x2_v12.pandora'
 

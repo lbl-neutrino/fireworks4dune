@@ -37,4 +37,4 @@ runners:
   - name: 'ND_Production_CAFmaker'
     repo: 'ND_Production'
     workdir: 'run-cafmaker'
-    cmd: './run_cafmaker.sh'
+    cmd: './run_cafmaker.data.sh'
