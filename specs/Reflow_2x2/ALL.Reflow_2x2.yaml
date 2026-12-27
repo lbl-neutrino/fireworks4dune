@@ -75,6 +75,7 @@ pandora_common: &pandora_common
   ND_PRODUCTION_PANDORA_LAR_RECO_ND_RUN_OPTION: 'CRRemHitsSliceNu'
   ND_PRODUCTION_PANDORA_VOLUME: 'volTPCActive' # tentative option name
   ND_PRODUCTION_PANDORA_LAR_RECO_ND_VIEW_OPTION: 'both'
+  SPACK_USER_CACHE_PATH: '/pscratch/sd/d/dunepr/spack_cache'
 
 flow2root: &flow2root
   name: 'Reflow_2x2_v12.flow2root'
