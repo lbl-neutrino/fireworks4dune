@@ -134,6 +134,8 @@ base_envs:
       ND_PRODUCTION_SPINE_NAME: 'CentiRun7.1_1E20_RHC.spine'
       ND_PRODUCTION_SPILL_NAME: 'CentiRun7_1E20_RHC.spill'
       ND_PRODUCTION_PANDORA_NAME: 'CentiRun7.1_1E20_RHC.pandora'
+      ND_PRODUCTION_HADD_FACTOR: '10'
+      # ND_PRODUCTION_HADD_ROCK_NAME?!??!
 
   - name: 'CentiRun7.1_1E20_RHC.plots'
     env:
